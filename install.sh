@@ -25,7 +25,7 @@ download() {
     aria2c -x16 -s16 -k1M --allow-overwrite=true "$1" -d "$2"
 }
 
-repo=https://github.com/rnicro/repo/releases/download/xbps-build-93-1
+repo=https://github.com/rnicro/repo/releases/download/0.0.0/
 
 cd "$HOME"
 
@@ -69,24 +69,28 @@ download "$rnicro/notes.tar.gpg" "$HOME"
 download "$rnicro/meme.tar.xz.gpg" "$HOME/Downloads"
 
 rm -f .bash_logout .inputrc
+
 chmod +x .config/tofi/tofi-status.sh
 chmod +x start.sh
 
 echo "Downloading optional software"
 
-download $repo/linux7.3-7.3.7_1.x86_64-musl.xbps "$HOME"
-download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
-download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
-download https://github.com/rnicro/repo/releases/download/xbps-build-103-1/librewolf-161.0.1_1.x86_64-musl.xbps "$HOME"
-download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
-download $repo/brightnessctl-0.5.1_1.x86_64-musl.xbps "$HOME"
-download $repo/tofi-0.9.1_1.x86_64-musl.xbps "$HOME"
 download $repo/aria2-1.37.0_1.x86_64-musl.xbps "$HOME"
+download $repo/brightnessctl-0.5.1_1.x86_64-musl.xbps "$HOME"
+download $repo/dwl-0.9_1.x86_64-musl.xbps "$HOME"
 download $repo/foot-1.28.0_1.x86_64-musl.xbps "$HOME"
 download $repo/foot-terminfo-1.28.0_1.x86_64-musl.xbps "$HOME"
-download $repo/dwl-0.9_1.x86_64-musl.xbps "$HOME"
+download $repo/librewolf-162.0_1.x86_64-musl.xbps "$HOME"
+download $repo/linux7.3-7.3.7_1.x86_64-musl.xbps "$HOME"
+download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
+download $repo/tofi-0.9.1_1.x86_64-musl.xbps "$HOME"
+download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
+download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
+
 xbps-rindex -a *.xbps
-sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1 librewolf-161.0.1_1 dwl-0.9_1 foot-1.28.0_1 foot-terminfo-1.28.0_1
+
+sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1 librewolf-162.0_1 dwl-0.9_1 foot-1.28.0_1 foot-terminfo-1.28.0_1
+
 rm *.xbps x86_64-musl-repodata
 
 echo "Setup complete. Review ~/aftermath for remaining tasks."
