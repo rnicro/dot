@@ -90,4 +90,7 @@ sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1
 
 rm *.xbps x86_64-musl-repodata
 
+#stops downloading original packages, instead of optimized packages
+sudo xbps-pkgdb -m hold aria2 brightnessctl linux7.3 linux6.18 tofi wlsunset foot
+
 echo "Setup complete. Review ~/aftermath for remaining tasks."
