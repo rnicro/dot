@@ -20,7 +20,13 @@
       <action name="Execute" command="foot" />
     </keybind>
     <keybind key="W-d">
-      <action name="Execute" command="fuzzel" />
+	<action name="Execute" command="noctalia msg panel-toggle launcher" />
+    </keybind>
+    <keybind key="W-s">
+      <action name="Execute" command="noctalia msg panel-toggle control-center" />
+    </keybind>
+    <keybind key="W-comma">
+      <action name="Execute" command="noctalia msg settings-toggle" />
     </keybind>
 
     <!-- Window management. -->
@@ -53,9 +59,9 @@
     <keybind key="W-S-4"><action name="SendToDesktop" to="4" follow="no" /></keybind>
     <keybind key="W-S-5"><action name="SendToDesktop" to="5" follow="no" /></keybind>
 
-    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 4%+" /></keybind>
-    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 4%-" /></keybind>
-    <keybind key="XF86AudioMute"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" /></keybind>
+    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="noctalia msg volume-up" /></keybind>
+    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="noctalia msg volume-down" /></keybind>
+    <keybind key="XF86AudioMute"><action name="Execute" command="noctalia msg volume-mute" /></keybind>
     <keybind key="XF86MonBrightnessUp"><action name="Execute" command="brightnessctl -q set +2%" /></keybind>
     <keybind key="XF86MonBrightnessDown"><action name="Execute" command="brightnessctl -q set 2%-" /></keybind>
   </keyboard>
