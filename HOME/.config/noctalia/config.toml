@@ -4,15 +4,16 @@ capsule_border_width = 0.5
 capsule_padding = 2.0
 capsule_thickness = 0.58999999053776264
 concave_edge_corners = false
-end = [ "media", "notifications", "clipboard", "bluetooth", "volume", "brightness", "control-center", "session" ]
+end = [ "media", "notifications", "clipboard", "bluetooth", "volume", "brightness", "battery", "control-center", "session" ]
 margin_edge = 3
 margin_opposite_edge = 3
-position = "bottom"
-reserve_space = false
+position = "top"
+radius = 0
+reserve_space = true
 shadow = false
 show_on_workspace_switch = false
 show_tooltip = false
-smart_auto_hide = true
+smart_auto_hide = false
 
 [desktop_widgets]
 schema_version = 2
@@ -70,12 +71,41 @@ fingerprint = false
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1" ]
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@WL-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 479.0
+    cy = 896.0
+    output = "WL-1"
+    placement_height = 1078.0
+    placement_width = 958.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
@@ -138,16 +168,16 @@ wallpaper_scheme = "m3-rainbow"
     enable_community_templates = false
 
 [wallpaper]
-directory = "/home/fj/Downloads"
+directory = "/home/fj/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/fj/Downloads/s3ivcgw49q5i1.png"
+    path = "/home/fj/Pictures/Wallpapers/s3ivcgw49q5i1.png"
 
     [wallpaper.last]
-    path = "/home/fj/Downloads/s3ivcgw49q5i1.png"
+    path = "/home/fj/Pictures/Wallpapers/s3ivcgw49q5i1.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/fj/Downloads/s3ivcgw49q5i1.png"
+    path = "/home/fj/Pictures/Wallpapers/s3ivcgw49q5i1.png"
 
 [widget.clock]
 format = "{:%I:%M}"
