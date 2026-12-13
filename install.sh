@@ -17,13 +17,13 @@ sudo xbps-reconfigure -f "linux$(uname -r | cut -d. -f1-2)"
 
 cd "$HOME"
 
-rnicro=https://github.com/rnicro/setup/raw/refs/heads/main/HOME
+rnicro=https://github.com/rnicro/dot/raw/refs/heads/main/HOME
 
 download() {
     aria2c -x16 -s16 -k1M --allow-overwrite=true "$1" -d "$2"
 }
 
-repo=https://github.com/rnicro/repo/releases/download/0.0.0/
+repo=https://github.com/rnicro/repo/releases/download/0.0.0
 
 cd "$HOME"
 
