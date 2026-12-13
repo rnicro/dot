@@ -11,15 +11,13 @@ echo "Installing base packages"
 sudo xbps-install -Sy void-repo-nonfree
 sudo xbps-install -Sy pipewire wireplumber vim yazi elogind grim libspa-bluetooth bluez polkit \
     mesa-dri mesa-vulkan-intel vulkan-loader intel-media-driver tlp \
-    noto-fonts-ttf intel-ucode gnupg
+    noto-fonts-ttf intel-ucode gnupg aria2
 
 sudo xbps-reconfigure -f "linux$(uname -r | cut -d. -f1-2)"
 
 cd "$HOME"
 
 rnicro=https://github.com/rnicro/setup/raw/refs/heads/main/HOME
-
-#assumes aria2 is already installed for downloading the script.
 
 download() {
     aria2c -x16 -s16 -k1M --allow-overwrite=true "$1" -d "$2"
@@ -50,7 +48,7 @@ cd "$HOME"
 
 echo "Creating user directories"
 mkdir -p .config/tofi .config/foot .config/velotype
-mkdir -p Downloads Pictures
+mkdir -p Downloads Pictures/Wallpapers
 
 echo "Downloading configuration files and dotfiles"
 
@@ -66,7 +64,6 @@ download "$rnicro/start.sh" "$HOME"
 download "$rnicro/bookmarks.html.gpg" "$HOME"
 download "$rnicro/aftermath" "$HOME"
 download "$rnicro/notes.tar.gpg" "$HOME"
-download "$rnicro/meme.tar.xz.gpg" "$HOME/Downloads"
 
 rm -f .bash_logout .inputrc
 
