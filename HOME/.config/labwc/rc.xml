@@ -1,39 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <labwc_config>
-  <theme><name>noctalia</name></theme>
+  <core>
+    <decoration>server</decoration>
+    <gap>10</gap>
+    <autoEnableOutputs>yes</autoEnableOutputs>
+  </core>
 
-  <core><gap>10</gap></core>
+  <placement>
+    <policy>cascade</policy>
+  </placement>
+
   <desktops number="5" popupTime="500" prefix="ws" />
+
   <windowSwitcher preview="no" outlines="yes">
-    <osd style="thumbnail" />
+    <osd show="yes" style="thumbnail" />
   </windowSwitcher>
+
   <focus>
     <followMouse>yes</followMouse>
+    <followMouseRequiresMovement>yes</followMouseRequiresMovement>
     <raiseOnFocus>no</raiseOnFocus>
   </focus>
+
+  <resistance>
+    <screenEdgeStrength>12</screenEdgeStrength>
+    <windowEdgeStrength>12</windowEdgeStrength>
+  </resistance>
+
+  <snapping>
+    <range inner="12" outer="18" />
+    <cornerRange>28</cornerRange>
+    <overlay enabled="yes" />
+    <topMaximize>yes</topMaximize>
+  </snapping>
+
+  <theme>
+    <name>Redtree</name>
+    <cornerRadius>5</cornerRadius>
+    <dropShadows>no</dropShadows>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+    </titlebar>
+    <font place="ActiveWindow" name="Noto Sans" size="10" weight="medium" />
+    <font place="InactiveWindow" name="Noto Sans" size="10" weight="normal" />
+    <font place="MenuItem" name="Noto Sans" size="10" weight="normal" />
+    <font place="OnScreenDisplay" name="Noto Sans" size="10" weight="medium" />
+  </theme>
 
   <keyboard>
     <default />
 
-    <!-- Applications and shell: retain dwl's familiar bindings. -->
+    <!-- Applications: retain the commands from your GitHub configuration. -->
     <keybind key="W-t">
       <action name="Execute" command="foot" />
     </keybind>
     <keybind key="W-d">
-	<action name="Execute" command="noctalia msg panel-toggle launcher" />
-    </keybind>
-    <keybind key="W-s">
-      <action name="Execute" command="noctalia msg panel-toggle control-center" />
-    </keybind>
-    <keybind key="W-comma">
-      <action name="Execute" command="noctalia msg settings-toggle" />
+      <action name="Execute" command="sh -c '$HOME/.config/tofi/tofi-status.sh'" />
     </keybind>
 
-    <!-- Window management. -->
+    <!-- Window management from your existing rc.xml. -->
     <keybind key="W-q"><action name="Close" /></keybind>
     <keybind key="W-f"><action name="ToggleFullscreen" /></keybind>
     <keybind key="W-Return"><action name="ToggleMaximize" /></keybind>
-
     <keybind key="W-j">
       <action name="ToggleSnapToEdge" direction="left" />
     </keybind>
@@ -48,6 +76,7 @@
       <action name="Execute" command="sh -c 'grim &quot;$HOME/Pictures/$(date +%Y-%m-%d_%H%M%S).png&quot;'" />
     </keybind>
 
+    <!-- Five workspaces; keep window sending on the current workspace. -->
     <keybind key="W-1"><action name="GoToDesktop" to="1" /></keybind>
     <keybind key="W-2"><action name="GoToDesktop" to="2" /></keybind>
     <keybind key="W-3"><action name="GoToDesktop" to="3" /></keybind>
@@ -59,12 +88,29 @@
     <keybind key="W-S-4"><action name="SendToDesktop" to="4" follow="no" /></keybind>
     <keybind key="W-S-5"><action name="SendToDesktop" to="5" follow="no" /></keybind>
 
-    <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="noctalia msg volume-up" /></keybind>
-    <keybind key="XF86AudioLowerVolume"><action name="Execute" command="noctalia msg volume-down" /></keybind>
-    <keybind key="XF86AudioMute"><action name="Execute" command="noctalia msg volume-mute" /></keybind>
-    <keybind key="XF86MonBrightnessUp"><action name="Execute" command="brightnessctl -q set +2%" /></keybind>
-    <keybind key="XF86MonBrightnessDown"><action name="Execute" command="brightnessctl -q set 2%-" /></keybind>
+    <!-- Additional mouse-first convenience shortcut. -->
+    <keybind key="W-S-d">
+      <action name="ToggleShowDesktop" />
+    </keybind>
+
+    <!-- PipeWire media controls, matching your dwl configuration. -->
+    <keybind key="XF86AudioRaiseVolume">
+      <action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 4%+" />
+    </keybind>
+    <keybind key="XF86AudioLowerVolume">
+      <action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 4%-" />
+    </keybind>
+    <keybind key="XF86AudioMute">
+      <action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle" />
+    </keybind>
+    <keybind key="XF86MonBrightnessUp">
+      <action name="Execute" command="brightnessctl -q set +2%" />
+    </keybind>
+    <keybind key="XF86MonBrightnessDown">
+      <action name="Execute" command="brightnessctl -q set 2%-" />
+    </keybind>
   </keyboard>
+
   <libinput>
     <device category="default">
       <pointerSpeed>0.4</pointerSpeed>
@@ -72,5 +118,45 @@
       <naturalScroll>yes</naturalScroll>
     </device>
   </libinput>
-  <mouse><default /></mouse>
+
+  <mouse>
+    <default />
+
+    <!-- Explicitly retain Super-drag window movement and resizing. -->
+    <context name="Frame">
+      <mousebind button="W-Left" action="Press">
+        <action name="Focus" />
+        <action name="Raise" />
+      </mousebind>
+      <mousebind button="W-Left" action="Drag">
+        <action name="Move" />
+      </mousebind>
+      <mousebind button="W-Right" action="Press">
+        <action name="Focus" />
+        <action name="Raise" />
+      </mousebind>
+      <mousebind button="W-Right" action="Drag">
+        <action name="Resize" />
+      </mousebind>
+    </context>
+
+    <context name="Title">
+      <mousebind button="Left" action="DoubleClick">
+        <action name="ToggleMaximize" />
+      </mousebind>
+      <mousebind button="Right" action="Click">
+        <action name="ShowMenu" menu="client-menu" />
+      </mousebind>
+    </context>
+
+    <!-- Right-click opens the custom desktop menu; left-click remains clear. -->
+    <context name="Root">
+      <mousebind button="Left" action="Press">
+        <action name="None" />
+      </mousebind>
+      <mousebind button="Right" action="Press">
+        <action name="ShowMenu" menu="root-menu" />
+      </mousebind>
+    </context>
+  </mouse>
 </labwc_config>
