@@ -60,21 +60,24 @@ download "$rnicro/.config/tofi/config" "$HOME/.config/tofi"
 download "$rnicro/.config/tofi/tofi-status.sh" "$HOME/.config/tofi"
 download "$rnicro/.config/velotype/config.toml" "$HOME/.config/velotype"
 
-download "$rnicro/start.sh" "$HOME"
 download "$rnicro/bookmarks.html.gpg" "$HOME"
 download "$rnicro/aftermath" "$HOME"
-download "$rnicro/notes.tar.gpg" "$HOME"
+dwonload "$rnicro/Pictures/Wallpapers/redtree.png" "$HOME/Pictures/Wallpapers/"
+download "$rnicro/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+download "$rnciro/.config/labwc/autostart" "$HOME/.config/labwc/" 
+download "$rnciro/.config/labwc/menu.xml" "$HOME/.config/labwc/" 
+download "$rnciro/.config/labwc/rc.xml" "$HOME/.config/labwc/" 
+download "$rnicro/.local/share/themes/Redtree/labwc" "$HOME/.local/share/themes/Redtree/"
 
 rm -f .bash_logout .inputrc
 
 chmod +x .config/tofi/tofi-status.sh
-chmod +x start.sh
 
 echo "Downloading optional software"
 
 download $repo/aria2-1.37.0_1.x86_64-musl.xbps "$HOME"
 download $repo/brightnessctl-0.5.1_1.x86_64-musl.xbps "$HOME"
-download $repo/dwl-0.9_1.x86_64-musl.xbps "$HOME"
+download $repo/labwc-0.20.3_1.x86_64-musl.xbps "$HOME"
 download $repo/foot-1.28.0_1.x86_64-musl.xbps "$HOME"
 download $repo/foot-terminfo-1.28.0_1.x86_64-musl.xbps "$HOME"
 download $repo/librewolf-162.0_1.x86_64-musl.xbps "$HOME"
@@ -86,11 +89,11 @@ download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
 
 xbps-rindex -a *.xbps
 
-sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1 librewolf-162.0_1 dwl-0.9_1 foot-1.28.0_1 foot-terminfo-1.28.0_1
+sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1 librewolf-162.0_1 labwc-0.20.3_1 foot-1.28.0_1 foot-terminfo-1.28.0_1
 
 rm *.xbps x86_64-musl-repodata
 
 #stops downloading original packages, instead of optimized packages
-sudo xbps-pkgdb -m hold aria2 brightnessctl linux7.3 linux6.18 tofi wlsunset foot
+sudo xbps-pkgdb -m hold aria2 brightnessctl linux7.3 linux6.18 tofi wlsunset foot labwc
 
 echo "Setup complete. Review ~/aftermath for remaining tasks."
