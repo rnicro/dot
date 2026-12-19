@@ -41,10 +41,11 @@
     <titlebar>
       <layout>icon:iconify,max,close</layout>
     </titlebar>
-    <font place="ActiveWindow" name="Noto Sans" size="10" weight="medium" />
-    <font place="InactiveWindow" name="Noto Sans" size="10" weight="normal" />
-    <font place="MenuItem" name="Noto Sans" size="10" weight="normal" />
-    <font place="OnScreenDisplay" name="Noto Sans" size="10" weight="medium" />
+    <font place="ActiveWindow">
+      <name>Noto Sans</name>
+      <size>10</size>
+      <weight>medium</weight>
+    </font>
   </theme>
 
   <keyboard>
