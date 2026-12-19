@@ -1,0 +1,50 @@
+border.width: 1
+window.titlebar.padding.width: 7
+window.titlebar.padding.height: 3
+window.label.text.justify: Left
+
+window.active.border.color: #a72a49
+window.inactive.border.color: #38212a
+
+window.active.title.bg: Solid
+window.active.title.bg.color: #30121d
+window.inactive.title.bg: Solid
+window.inactive.title.bg.color: #191014
+
+window.active.label.text.color: #f2e1e4
+window.inactive.label.text.color: #a98e96
+
+window.button.width: 24
+window.button.height: 24
+window.button.spacing: 1
+window.active.button.unpressed.image.color: #edc6cf
+window.inactive.button.unpressed.image.color: #8c7079
+window.button.hover.bg.color: #9b2443
+window.button.hover.bg.corner-radius: 3
+
+menu.border.width: 1
+menu.border.color: #6f263c
+menu.width.min: 190
+menu.width.max: 240
+menu.items.padding.x: 12
+menu.items.padding.y: 6
+menu.items.bg.color: #160d12
+menu.items.text.color: #eadde0
+menu.items.active.bg.color: #53172c
+menu.items.active.text.color: #fff0f2
+menu.separator.width: 1
+menu.separator.color: #4b2632
+menu.separator.padding.width: 8
+menu.separator.padding.height: 5
+menu.title.bg.color: #2a101a
+menu.title.text.color: #f2dce1
+
+osd.bg.color: #180d12
+osd.border.color: #79243e
+osd.border.width: 1
+osd.label.text.color: #f2e1e4
+
+snapping.overlay.region.bg.color: #8e244540
+snapping.overlay.edge.bg.color: #8e244540
+snapping.overlay.region.border.width: 1
+snapping.overlay.edge.border.width: 1
