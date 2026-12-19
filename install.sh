@@ -47,7 +47,7 @@ sudo rm -f agetty-tty6
 cd "$HOME"
 
 echo "Creating user directories"
-mkdir -p .config/tofi .config/foot .config/velotype .comfig/gtk-3.0 .config/labwc
+mkdir -p .config/tofi .config/foot .config/velotype .config/gtk-3.0 .config/labwc
 mkdir -p Downloads Pictures/Wallpapers
 
 echo "Downloading configuration files and dotfiles"
@@ -86,7 +86,7 @@ download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
 download $repo/tofi-0.9.1_1.x86_64-musl.xbps "$HOME"
 download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
 download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
-download $repo/wawa-0.1.0_3.x86_64-musl.xbps"$HOME"
+download $repo/wawa-0.1.0_3.x86_64-musl.xbps" "$HOME"
 
 xbps-rindex -a *.xbps
 
