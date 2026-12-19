@@ -47,7 +47,7 @@ sudo rm -f agetty-tty6
 cd "$HOME"
 
 echo "Creating user directories"
-mkdir -p .config/tofi .config/foot .config/velotype
+mkdir -p .config/tofi .config/foot .config/velotype .comfig/gtk-3.0 .config/labwc
 mkdir -p Downloads Pictures/Wallpapers
 
 echo "Downloading configuration files and dotfiles"
@@ -62,11 +62,11 @@ download "$rnicro/.config/velotype/config.toml" "$HOME/.config/velotype"
 
 download "$rnicro/bookmarks.html.gpg" "$HOME"
 download "$rnicro/aftermath" "$HOME"
-dwonload "$rnicro/Pictures/Wallpapers/redtree.png" "$HOME/Pictures/Wallpapers/"
-download "$rnicro/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
-download "$rnciro/.config/labwc/autostart" "$HOME/.config/labwc/" 
-download "$rnciro/.config/labwc/menu.xml" "$HOME/.config/labwc/" 
-download "$rnciro/.config/labwc/rc.xml" "$HOME/.config/labwc/" 
+download "$rnicro/Pictures/Wallpapers/redtree.png" "$HOME/Pictures/Wallpapers/"
+download "$rnicro/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/"
+download "$rnicro/.config/labwc/autostart" "$HOME/.config/labwc/" 
+download "$rnicro/.config/labwc/menu.xml" "$HOME/.config/labwc/" 
+download "$rnicro/.config/labwc/rc.xml" "$HOME/.config/labwc/" 
 download "$rnicro/.local/share/themes/Redtree/labwc" "$HOME/.local/share/themes/Redtree/"
 
 rm -f .bash_logout .inputrc
@@ -86,10 +86,11 @@ download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
 download $repo/tofi-0.9.1_1.x86_64-musl.xbps "$HOME"
 download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
 download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
+download $repo/wawa-0.1.0_3.x86_64-musl.xbps"$HOME"
 
 xbps-rindex -a *.xbps
 
-sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1 librewolf-162.0_1 labwc-0.20.3_1 foot-1.28.0_1 foot-terminfo-1.28.0_1
+sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 tofi-0.9.1_1 velotype-0.7.8_1 wlsunset-0.4.0_1 librewolf-162.0_1 labwc-0.20.3_1 foot-1.28.0_1 foot-terminfo-1.28.0_1 wawa-0.1.0_3
 
 rm *.xbps x86_64-musl-repodata
 
