@@ -11,7 +11,7 @@ echo "Installing base packages"
 sudo xbps-install -Sy void-repo-nonfree
 sudo xbps-install -Sy pipewire wireplumber vim yazi elogind grim slurp libspa-bluetooth bluez polkit \
     mesa-dri mesa-vulkan-intel vulkan-loader intel-media-driver tlp \
-    noto-fonts-ttf intel-ucode gnupg aria2
+    noto-fonts-ttf intel-ucode gnupg aria2 swaylock mpv yt-dlp
 
 sudo xbps-reconfigure -f "linux$(uname -r | cut -d. -f1-2)"
 
