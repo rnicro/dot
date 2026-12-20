@@ -121,7 +121,7 @@ bar:
                   on-click: *a_vol
             default:
               string:
-                text: " ♪ {linear_volume}% "
+                text: " ♪ {cubic_volume}% "
                 foreground: *c_fg
                 deco: *d_muted
                 on-click: *a_vol
