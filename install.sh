@@ -19,14 +19,14 @@ sudo xbps-install -y aria2 bluez dbus elogind gnupg grim intel-media-driver inte
 
 echo "Enabling selected services"
 for service in dbus elogind tlp; do
-    sudo ln -sfn /etc/sv/$service /var/service/$service
+    sudo ln -sfn "/etc/sv/$service" "/var/service/$service"
 done
 
 sudo usermod -aG bluetooth "$USER"
 
 echo "Removing unused getty services"
 for service in agetty-tty3 agetty-tty4 agetty-tty5 agetty-tty6; do
-    sudo rm -f /var/service/$service
+    sudo rm -f "/var/service/$service"
 done
 
 echo "Creating user directories"
@@ -58,17 +58,17 @@ download "$dot/bookmarks.html.gpg" .
 
 # mkdir .config/pipewire/pipewire.conf.d
 
-# sed -i 's/exec labwc/exec dbus-run-session labwc/' .bash_profile"
+# sed -i 's/exec labwc/exec dbus-run-session labwc/' .bash_profile
 
 # ln -sfn /usr/share/examples/wireplumber/10-wireplumber.conf \
-#     .config/pipewire/pipewire.conf.d/10-wireplumber.conf"
+#     .config/pipewire/pipewire.conf.d/10-wireplumber.conf
 # ln -sfn /usr/share/examples/pipewire/20-pipewire-pulse.conf \
-#     .config/pipewire/pipewire.conf.d/20-pipewire-pulse.conf"
+#     .config/pipewire/pipewire.conf.d/20-pipewire-pulse.conf
 
 # if grep -q '^#pipewire ' .config/labwc/autostart"; then
-#     sed -i 's/^#pipewire.*/pipewire \&/' .config/labwc/autostart"
+#     sed -i 's/^#pipewire.*/pipewire \&/' .config/labwc/autostart
 # elif ! grep -qxF 'pipewire &' .config/labwc/autostart"; then
-#     printf '\npipewire &\n' >> .config/labwc/autostart"
+#     printf '\npipewire &\n' >> .config/labwc/autostart
 # fi
 
 rm -f .bash_logout .inputrc
