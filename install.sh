@@ -7,6 +7,8 @@ if [ "$(id -u)" -eq 0 ]; then
     exit 1
 fi
 
+cd "$HOME"
+
 dot=https://github.com/rnicro/dot/raw/refs/heads/main/HOME
 repo=https://github.com/rnicro/repo/releases/download/0.0.0
 
@@ -20,7 +22,7 @@ for service in dbus elogind tlp; do
     sudo ln -sfn /etc/sv/$service /var/service/$service
 done
 
-sudo usermod -aG bluetooth $USER
+sudo usermod -aG bluetooth "$USER"
 
 echo "Removing unused getty services"
 for service in agetty-tty3 agetty-tty4 agetty-tty5 agetty-tty6; do
@@ -36,25 +38,23 @@ download() {
     aria2c -x4 -s4 -k1M --allow-overwrite=true --auto-file-renaming=false --dir="$2" "$1"
 }
 
-cd $HOME
-
 echo "Downloading configuration files and dotfiles"
-download $dot/.bash_profile .
-download $dot/.bashrc .
-download $dot/.config/foot/foot.ini .config/foot
-download $dot/.config/fuzzel/fuzzel.ini .config/fuzzel
-download $dot/.config/gtk-3.0/settings.ini .config/gtk-3.0
-download $dot/.config/labwc/autostart .config/labwc
-download $dot/.config/labwc/menu.xml .config/labwc
-download $dot/.config/labwc/rc.xml .config/labwc
-download $dot/.config/mpv/mpv.conf .config/mpv
-download $dot/.config/yambar/bt-status.sh .config/yambar
-download $dot/.config/yambar/config.yml .config/yambar
-download $dot/.config/yambar/power-menu.sh .config/yambar
-download $dot/.local/share/themes/Redtree/labwc .local/share/themes/Redtree
-download $dot/Pictures/Wallpapers/redtree.png Pictures/Wallpapers
-download $dot/aftermath .
-download $dot/bookmarks.html.gpg .
+download "$dot/.bash_profile" .
+download "$dot/.bashrc" .
+download "$dot/.config/foot/foot.ini" .config/foot
+download "$dot/.config/fuzzel/fuzzel.ini" .config/fuzzel
+download "$dot/.config/gtk-3.0/settings.ini" .config/gtk-3.0
+download "$dot/.config/labwc/autostart" .config/labwc
+download "$dot/.config/labwc/menu.xml" .config/labwc
+download "$dot/.config/labwc/rc.xml" .config/labwc
+download "$dot/.config/mpv/mpv.conf" .config/mpv
+download "$dot/.config/yambar/bt-status.sh" .config/yambar
+download "$dot/.config/yambar/config.yml" .config/yambar
+download "$dot/.config/yambar/power-menu.sh" .config/yambar
+download "$dot/.local/share/themes/Redtree/labwc" .local/share/themes/Redtree
+download "$dot/Pictures/Wallpapers/redtree.png" Pictures/Wallpapers
+download "$dot/aftermath" .
+download "$dot/bookmarks.html.gpg" .
 
 # mkdir .config/pipewire/pipewire.conf.d
 
@@ -78,29 +78,29 @@ echo "Downloading optional software"
 temp=$(mktemp -d .rnicro-xbps.XXXXXX)
 trap 'rm -rf "$temp"' EXIT
 
-download $repo/aria2-1.37.0_1.x86_64-musl.xbps $temp
-download $repo/brightnessctl-0.5.1_1.x86_64-musl.xbps $temp
-download $repo/foot-1.28.0_1.x86_64-musl.xbps $temp
-download $repo/foot-terminfo-1.28.0_1.x86_64-musl.xbps $temp
-download $repo/fuzzel-1.15.1_1.x86_64-musl.xbps $temp
-download $repo/labwc-0.20.3_1.x86_64-musl.xbps $temp
-download $repo/librewolf-162.0.1_1.x86_64-musl.xbps $temp
-download $repo/linux7.3-7.3.10_1.x86_64-musl.xbps $temp
-download $repo/linux7.3-headers-7.3.10_1.x86_64-musl.xbps $temp
-download $repo/wawa-0.1.0_3.x86_64-musl.xbps $temp
-download $repo/wlroots0.20-0.20.3_1.x86_64-musl.xbps $temp
-download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps $temp
-download $repo/yambar-1.11.0_1.x86_64-musl.xbps $temp
+download "$repo/aria2-1.37.0_1.x86_64-musl.xbps" "$temp"
+download "$repo/brightnessctl-0.5.1_1.x86_64-musl.xbps" "$temp"
+download "$repo/foot-1.28.0_1.x86_64-musl.xbps" "$temp"
+download "$repo/foot-terminfo-1.28.0_1.x86_64-musl.xbps" "$temp"
+download "$repo/fuzzel-1.15.1_1.x86_64-musl.xbps" "$temp"
+download "$repo/labwc-0.20.3_1.x86_64-musl.xbps" "$temp"
+download "$repo/librewolf-162.0.1_1.x86_64-musl.xbps" "$temp"
+download "$repo/linux7.3-7.3.10_1.x86_64-musl.xbps" "$temp"
+download "$repo/linux7.3-headers-7.3.10_1.x86_64-musl.xbps" "$temp"
+download "$repo/wawa-0.1.0_3.x86_64-musl.xbps" "$temp"
+download "$repo/wlroots0.20-0.20.3_1.x86_64-musl.xbps" "$temp"
+download "$repo/wlsunset-0.4.0_1.x86_64-musl.xbps" "$temp"
+download "$repo/yambar-1.11.0_1.x86_64-musl.xbps" "$temp"
 
-xbps-rindex -a $temp/*.xbps
+xbps-rindex -a "$temp"/*.xbps
 
-sudo xbps-install -R $temp -yf \
+sudo xbps-install -R "$temp" -yf \
     aria2-1.37.0_1 brightnessctl-0.5.1_1 foot-1.28.0_1 foot-terminfo-1.28.0_1 fuzzel-1.15.1_1 labwc-0.20.3_1 librewolf-162.0.1_1 linux7.3-7.3.10_1 linux7.3-headers-7.3.10_1 wawa-0.1.0_3 \
     wlroots0.20-0.20.3_1 wlsunset-0.4.0_1 yambar-1.11.0_1
 
 echo "Holding custom packages"
 for package in aria2 brightnessctl foot fuzzel labwc linux6.18 linux7.3 linux7.3-headers wlroots0.20 wlsunset; do
-    sudo xbps-pkgdb -m hold $package
+    sudo xbps-pkgdb -m hold "$package"
 done
 
 echo "Setup complete. Review ~/aftermath for remaining tasks."
