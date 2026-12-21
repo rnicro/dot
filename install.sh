@@ -14,7 +14,7 @@ repo=https://github.com/rnicro/repo/releases/download/0.0.0
 
 echo "Installing base packages"
 sudo xbps-install -Sy void-repo-nonfree
-sudo xbps-install -y aria2 bluez dbus elogind gnupg grim intel-media-driver intel-ucode libspa-bluetooth linux-firmware-intel mesa-dri mesa-vulkan-intel mpv noto-fonts-ttf \
+sudo xbps-install -Sy aria2 bluez dbus elogind gnupg grim intel-media-driver intel-ucode libspa-bluetooth linux-firmware-intel mesa-dri mesa-vulkan-intel mpv noto-fonts-ttf \
     pipewire polkit slurp swaylock tlp vim vulkan-loader yazi yt-dlp
 
 echo "Enabling selected services"
@@ -65,9 +65,9 @@ download "$dot/bookmarks.html.gpg" .
 # ln -sfn /usr/share/examples/pipewire/20-pipewire-pulse.conf \
 #     .config/pipewire/pipewire.conf.d/20-pipewire-pulse.conf
 
-# if grep -q '^#pipewire ' .config/labwc/autostart"; then
+# if grep -q '^#pipewire ' .config/labwc/autostart; then
 #     sed -i 's/^#pipewire.*/pipewire \&/' .config/labwc/autostart
-# elif ! grep -qxF 'pipewire &' .config/labwc/autostart"; then
+# elif ! grep -qxF 'pipewire &' .config/labwc/autostart; then
 #     printf '\npipewire &\n' >> .config/labwc/autostart
 # fi
 
