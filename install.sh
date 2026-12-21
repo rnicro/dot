@@ -87,18 +87,17 @@ download $repo/librewolf-162.0_1.x86_64-musl.xbps "$HOME"
 download $repo/linux7.3-7.3.7_1.x86_64-musl.xbps "$HOME"
 download $repo/linux7.3-headers-7.3.7_1.x86_64-musl.xbps "$HOME"
 download $repo/wlsunset-0.4.0_1.x86_64-musl.xbps "$HOME"
-download $repo/velotype-0.7.8_1.x86_64-musl.xbps "$HOME"
 download $repo/wawa-0.1.0_3.x86_64-musl.xbps "$HOME"
 download $repo/yambar-1.11.0_1.x86_64-musl.xbps "$HOME"
 download $repo/fuzzel-1.15.1_1.x86_64-musl.xbps "$HOME"
 
 xbps-rindex -a *.xbps
 
-sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 fuzzel-1.15.1_1 linux7.3-7.3.7_1 linux7.3-headers-7.3.7_1 wlsunset-0.4.0_1 librewolf-162.0_1 labwc-0.20.3_1 foot-1.28.0_1 foot-terminfo-1.28.0_1 yambar-1.11.0_1 wawa-0.1.0_3
+sudo xbps-install -R . -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 fuzzel-1.15.1_1 linux7.3-7.3.10_1 linux7.3-headers-7.3.10_1 wlsunset-0.4.0_1 librewolf-162.0.1_1 labwc-0.20.3_1 foot-1.28.0_1 foot-terminfo-1.28.0_1 yambar-1.11.0_1 wawa-0.1.0_3
 
 rm *.xbps x86_64-musl-repodata
 
 #stops downloading original packages, instead of optimized packages
-sudo xbps-pkgdb -m hold aria2 brightnessctl linux7.3 linux7.3-headers linux6.18 wlsunset foot labwc
+sudo xbps-pkgdb -m hold aria2 brightnessctl fuzzel linux7.3 linux7.3-headers linux6.18 wlsunset foot labwc
 
 echo "Setup complete. Review ~/aftermath for remaining tasks."
