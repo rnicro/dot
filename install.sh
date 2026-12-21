@@ -36,6 +36,8 @@ download() {
     aria2c -x4 -s4 -k1M --allow-overwrite=true --auto-file-renaming=false --dir="$2" "$1"
 }
 
+cd $HOME
+
 echo "Downloading configuration files and dotfiles"
 download $dot/.bash_profile .
 download $dot/.bashrc .
@@ -92,7 +94,7 @@ download $repo/yambar-1.11.0_1.x86_64-musl.xbps $temp
 
 xbps-rindex -a $temp/*.xbps
 
-sudo xbps-install -R "$temp -yf \
+sudo xbps-install -R $temp -yf \
     aria2-1.37.0_1 brightnessctl-0.5.1_1 foot-1.28.0_1 foot-terminfo-1.28.0_1 fuzzel-1.15.1_1 labwc-0.20.3_1 librewolf-162.0.1_1 linux7.3-7.3.10_1 linux7.3-headers-7.3.10_1 wawa-0.1.0_3 \
     wlroots0.20-0.20.3_1 wlsunset-0.4.0_1 yambar-1.11.0_1
 
