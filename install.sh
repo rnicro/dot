@@ -26,10 +26,23 @@ repo=https://github.com/rnicro/repo/releases/download/0.0.0
 step "Installing base packages"
 sudo xbps-install -Sy void-repo-nonfree
 sudo xbps-install -Sy aria2 bluez dbus elogind gnupg grim intel-media-driver intel-ucode libspa-bluetooth linux-firmware-intel mesa-dri mesa-vulkan-intel mpv noto-fonts-ttf \
-    pipewire polkit slurp swaylock tlp vim vulkan-loader yazi yt-dlp
+    pipewire polkit slurp swaylock tlp vim vulkan-loader yazi yt-dlp zramen
+
+step "Configuring zram"
+sudo tee /etc/sv/zramen/conf <<'EOF'
+export ZRAM_COMP_ALGORITHM=lz4
+export ZRAM_SIZE=12
+export ZRAM_PRIORITY=100
+EOF
+
+sudo mkdir -p /etc/sysctl.d
+sudo tee /etc/sysctl.d/99-zram.conf <<'EOF'
+vm.swappiness=100
+vm.page-cluster=0
+EOF
 
 step "Enabling selected services"
-for service in dbus elogind tlp; do
+for service in dbus elogind tlp zramen; do
     sudo ln -sfn "/etc/sv/$service" "/var/service/$service"
 done
 
