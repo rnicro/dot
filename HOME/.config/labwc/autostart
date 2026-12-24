@@ -1,4 +1,4 @@
-#pipewire & wireplumber & pipewire-pulse &
+pipewire & wireplumber & pipewire-pulse &
 brightnessctl -q set 20%
-#yambar &
+yambar &
 wawa ~/Pictures/Wallpapers/redtree.png
