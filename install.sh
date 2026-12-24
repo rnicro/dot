@@ -7,22 +7,35 @@ if [ "$(id -u)" -eq 0 ]; then
     exit 1
 fi
 
+log="$HOME/install.log"
+temp=
+exec 3>&1 >"$log" 2>&1
+
+step() { printf '==> %s\n' "$*" >&3; }
+
+cleanup() {
+    status=$?
+    [ -z "$temp" ] || rm -rf "$temp"
+    [ "$status" -eq 0 ] || echo "Failed. See $log" >&3
+}
+trap cleanup EXIT
+
 dot=https://github.com/rnicro/dot/raw/refs/heads/main/HOME
 repo=https://github.com/rnicro/repo/releases/download/0.0.0
 
-echo "Installing base packages"
+step "Installing base packages"
 sudo xbps-install -Sy void-repo-nonfree
 sudo xbps-install -Sy aria2 bluez dbus elogind gnupg grim intel-media-driver intel-ucode libspa-bluetooth linux-firmware-intel mesa-dri mesa-vulkan-intel mpv noto-fonts-ttf \
     pipewire polkit slurp swaylock tlp vim vulkan-loader yazi yt-dlp
 
-echo "Enabling selected services"
+step "Enabling selected services"
 for service in dbus elogind tlp; do
     sudo ln -sfn "/etc/sv/$service" "/var/service/$service"
 done
 
 sudo usermod -aG bluetooth "$USER"
 
-echo "Removing unused getty services"
+step "Removing unused getty services"
 for service in agetty-tty3 agetty-tty4 agetty-tty5 agetty-tty6; do
     sudo rm -f "/var/service/$service"
 done
@@ -33,12 +46,12 @@ download() {
 
 cd "$HOME"
 
-echo "Creating user directories"
+step "Creating user directories"
 mkdir -p .config/foot .config/fuzzel .config/gtk-3.0 .config/labwc .config/mpv .config/yambar \
     .local/share/themes/Redtree \
     Downloads Pictures/Wallpapers
 
-echo "Downloading configuration files and dotfiles"
+step "Downloading configuration files and dotfiles"
 download "$dot/.bash_profile" .
 download "$dot/.bashrc" .
 download "$dot/.config/foot/foot.ini" .config/foot
@@ -74,9 +87,8 @@ download "$dot/bookmarks.html.gpg" .
 rm -f .bash_logout .inputrc
 chmod +x .config/yambar/*.sh
 
-echo "Downloading optional software"
+step "Downloading optional software"
 temp=$(mktemp -d .rnicro-xbps.XXXXXX)
-trap 'rm -rf "$temp"' EXIT
 
 download "$repo/aria2-1.37.0_1.x86_64-musl.xbps" "$temp"
 download "$repo/brightnessctl-0.5.1_1.x86_64-musl.xbps" "$temp"
@@ -99,9 +111,9 @@ sudo xbps-install -R "$temp" -yf \
     aria2-1.37.0_1 brightnessctl-0.5.1_1 foot-1.28.0_1 foot-terminfo-1.28.0_1 fuzzel-1.15.1_1 labwc-0.20.3_1 librewolf-162.0.1_1 linux7.3-7.3.10_1 linux7.3-headers-7.3.10_1 shoin-0.2.7_1 \
     wawa-0.1.0_3 wlroots0.20-0.20.3_1 wlsunset-0.4.0_1 yambar-1.11.0_1
 
-echo "Holding custom packages"
+step "Holding custom packages"
 for package in aria2 brightnessctl foot fuzzel labwc linux6.18 linux7.3 linux7.3-headers yambar wlroots0.20 wlsunset; do
     sudo xbps-pkgdb -m hold "$package"
 done
 
-echo "Setup complete. Review ~/aftermath for remaining tasks."
+step "Setup complete. Review ~/aftermath for remaining tasks."
