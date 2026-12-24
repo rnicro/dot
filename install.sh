@@ -7,8 +7,6 @@ if [ "$(id -u)" -eq 0 ]; then
     exit 1
 fi
 
-cd "$HOME"
-
 dot=https://github.com/rnicro/dot/raw/refs/heads/main/HOME
 repo=https://github.com/rnicro/repo/releases/download/0.0.0
 
@@ -29,14 +27,16 @@ for service in agetty-tty3 agetty-tty4 agetty-tty5 agetty-tty6; do
     sudo rm -f "/var/service/$service"
 done
 
+download() {
+    aria2c -x4 -s4 -k1M --allow-overwrite=true --auto-file-renaming=false --dir="$2" "$1"
+}
+
+cd "$HOME"
+
 echo "Creating user directories"
 mkdir -p .config/foot .config/fuzzel .config/gtk-3.0 .config/labwc .config/mpv .config/yambar \
     .local/share/themes/Redtree \
     Downloads Pictures/Wallpapers
-
-download() {
-    aria2c -x4 -s4 -k1M --allow-overwrite=true --auto-file-renaming=false --dir="$2" "$1"
-}
 
 echo "Downloading configuration files and dotfiles"
 download "$dot/.bash_profile" .
@@ -100,7 +100,7 @@ sudo xbps-install -R "$temp" -yf \
     wawa-0.1.0_3 wlroots0.20-0.20.3_1 wlsunset-0.4.0_1 yambar-1.11.0_1
 
 echo "Holding custom packages"
-for package in aria2 brightnessctl foot fuzzel labwc linux6.18 linux7.3 linux7.3-headers wlroots0.20 wlsunset; do
+for package in aria2 brightnessctl foot fuzzel labwc linux6.18 linux7.3 linux7.3-headers yambar wlroots0.20 wlsunset; do
     sudo xbps-pkgdb -m hold "$package"
 done
 
