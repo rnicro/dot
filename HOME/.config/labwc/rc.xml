@@ -71,7 +71,9 @@
       <action name="Execute" command="sh -c 'pkill wlsunset || wlsunset -t 4000 -T 4001'" />
     </keybind>
     <keybind key="Print">
-      <action name="Execute" command="sh -c 'grim &quot;$HOME/Pictures/$(date +%Y-%m-%d_%H%M%S).png&quot;'" />
+      <action name="Execute">
+        <command>sh -c 'geom=$(slurp) &amp;&amp; grim -g "$geom" "$HOME/Pictures/$(date +%Y-%m-%d_%H%M%S).png"'</command>
+      </action>
     </keybind>
 
     <keybind key="W-1"><action name="GoToDesktop" to="1" /></keybind>
