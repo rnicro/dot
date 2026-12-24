@@ -47,7 +47,7 @@ download() {
 cd "$HOME"
 
 step "Creating user directories"
-mkdir -p .config/foot .config/fuzzel .config/gtk-3.0 .config/labwc .config/mpv .config/yambar .local/share/themes/Redtree Downloads Pictures/Wallpapers
+mkdir -p .config/foot .config/fuzzel .config/gtk-3.0 .config/labwc .config/mpv .config/yambar .local/share/themes/Redtree/labwc Downloads Pictures/Wallpapers
 
 step "Downloading configuration files and dotfiles"
 download "$dot/.bash_profile" .
@@ -62,7 +62,7 @@ download "$dot/.config/mpv/mpv.conf" .config/mpv
 download "$dot/.config/yambar/bt-status.sh" .config/yambar
 download "$dot/.config/yambar/config.yml" .config/yambar
 download "$dot/.config/yambar/power-menu.sh" .config/yambar
-download "$dot/.local/share/themes/Redtree/labwc" .local/share/themes/Redtree
+download "$dot/.local/share/themes/Redtree/labwc/themerc" .local/share/themes/Redtree/labwc
 download "$dot/Pictures/Wallpapers/redtree.png" Pictures/Wallpapers
 download "$dot/aftermath" .
 download "$dot/bookmarks.html.gpg" .
