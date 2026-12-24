@@ -122,7 +122,7 @@ sudo xbps-install -R "$temp" -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 foot-1.28.
     linux7.3-headers-7.3.10_1 shoin-0.2.7_1 wawa-0.1.0_3 wlroots0.20-0.20.3_1 wlsunset-0.4.0_1 yambar-1.11.0_1
 
 step "Holding custom packages"
-for package in aria2 brightnessctl foot fuzzel labwc linux6.18 linux7.3 linux7.3-headers wlroots0.20 wlsunset yambar; do
+for package in aria2 brightnessctl foot foot-terminfo fuzzel labwc linux6.18 linux7.3 linux7.3-headers wlroots0.20 wlsunset yambar; do
     sudo xbps-pkgdb -m hold "$package"
 done
 
