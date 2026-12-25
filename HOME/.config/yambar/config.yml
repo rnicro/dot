@@ -153,10 +153,10 @@ bar:
     # Clock
     - clock:
         date-format: "%a %d %b"
-        time-format: "%H:%M"
+        time-format: "%I:%M"
         content:
           string:
-            text: " {date}  {time} "
+            text: " {date}, {time} "
             foreground: *c_amber
             deco: *d_amber
 
