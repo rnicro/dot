@@ -31,7 +31,7 @@ sudo xbps-install -Sy aria2 bluez dbus elogind gnupg grim intel-media-driver int
 step "Configuring zram"
 sudo tee /etc/sv/zramen/conf <<'EOF'
 export ZRAM_COMP_ALGORITHM=lz4
-export ZRAM_SIZE=12
+export ZRAM_SIZE=13
 export ZRAM_PRIORITY=100
 EOF
 
