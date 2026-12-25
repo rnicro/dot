@@ -67,7 +67,7 @@ bar:
     - label:
         content:
           string:
-            text: " ◈ apps "
+            text: " ☰ apps "
             foreground: *c_fg
             deco: *d_btn
             on-click: fuzzel
