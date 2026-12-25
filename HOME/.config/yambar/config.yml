@@ -80,12 +80,12 @@ bar:
             conditions:
               activated:
                 string:
-                  text: " ● {app-id} "
+                  text: " {app-id} "
                   foreground: *c_fg
                   deco: *d_active
             default:
               string:
-                text: " ○ {app-id} "
+                text: " {app-id} "
                 foreground: *c_muted
                 deco: *d_muted
 
