@@ -1,4 +1,3 @@
-
 colors:
   bg:           &c_bg           "150e10ff"
   surface:      &c_surface      "291c20ff"
