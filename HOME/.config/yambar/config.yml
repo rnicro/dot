@@ -116,21 +116,11 @@ bar:
         content:
           map:
             conditions:
-              state == charging:
-                string:
-                  text: " ⚡ {capacity}% "
-                  foreground: *c_moss
-                  deco: *d_moss
-              state == full:
+              capacity == 100:
                 string:
                   text: " ▮ {capacity}% "
                   foreground: *c_moss
                   deco: *d_moss
-              capacity <= 20:
-                string:
-                  text: " ! {capacity}% "
-                  foreground: *c_crimson
-                  deco: *d_active
             default:
               string:
                 text: " ▮ {capacity}% "
