@@ -39,7 +39,7 @@ bar:
   layer: top
   spacing: 6
   margin: 0
-  font: "monospace:size=11"
+  font: "Noto Sans Mono:size=11"
   background: *c_bg
   foreground: *c_fg
 
