@@ -112,7 +112,7 @@ download "$repo/linux7.3-7.3.10_1.x86_64-musl.xbps" "$temp"
 download "$repo/linux7.3-headers-7.3.10_1.x86_64-musl.xbps" "$temp"
 download "$repo/shoin-0.2.7_1.x86_64-musl.xbps" "$temp"
 download "$repo/wawa-0.1.0_1.x86_64-musl.xbps" "$temp"
-download "$repo/wlock-0.1.0_1.x86_64-musl.xbps" "$temp"
+download "$repo/wlock-1.0.20250929_1.x86_64-musl.xbps" "$temp"
 download "$repo/wlroots0.20-0.20.3_1.x86_64-musl.xbps" "$temp"
 download "$repo/wlsunset-0.4.0_1.x86_64-musl.xbps" "$temp"
 download "$repo/yambar-1.11.0_1.x86_64-musl.xbps" "$temp"
@@ -120,7 +120,7 @@ download "$repo/yambar-1.11.0_1.x86_64-musl.xbps" "$temp"
 xbps-rindex -a "$temp"/*.xbps
 
 sudo xbps-install -R "$temp" -yf aria2-1.37.0_1 brightnessctl-0.5.1_1 foot-1.28.0_1 foot-terminfo-1.28.0_1 fuzzel-1.15.1_1 labwc-0.20.3_1 librewolf-162.0.1_1 linux7.3-7.3.10_1 \
-    linux7.3-headers-7.3.10_1 shoin-0.2.7_1 wawa-0.1.0_1 wlock-0.1.0_1 wlroots0.20-0.20.3_1 wlsunset-0.4.0_1 yambar-1.11.0_1
+    linux7.3-headers-7.3.10_1 shoin-0.2.7_1 wawa-0.1.0_1 wlock-1.0.20250929_1 wlroots0.20-0.20.3_1 wlsunset-0.4.0_1 yambar-1.11.0_1
 
 step "Holding custom packages"
 for package in aria2 brightnessctl foot foot-terminfo fuzzel labwc linux6.18 linux7.3 linux7.3-headers wlroots0.20 wlsunset yambar; do
