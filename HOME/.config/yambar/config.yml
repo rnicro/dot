@@ -1,4 +1,4 @@
-# Palette anchors
+
 colors:
   bg:           &c_bg           "150e10ff"
   surface:      &c_surface      "291c20ff"
@@ -10,34 +10,32 @@ colors:
   amber:        &c_amber        "e89f43ff"
   moss:         &c_moss         "6ba85eff"
 
-# Reusable decorations
 deco:
   btn_accent: &d_btn
     stack:
       - background: {color: *c_crimson_deep}
-      - underline:  {size: 2, color: *c_crimson}
+      - underline: {size: 2, color: *c_crimson}
 
   pill_crimson: &d_active
     stack:
       - background: {color: *c_surface}
-      - underline:  {size: 2, color: *c_crimson}
+      - underline: {size: 2, color: *c_crimson}
 
   pill_amber: &d_amber
     stack:
       - background: {color: *c_surface}
-      - underline:  {size: 2, color: *c_amber}
+      - underline: {size: 2, color: *c_amber}
 
   pill_moss: &d_moss
     stack:
       - background: {color: *c_surface}
-      - underline:  {size: 2, color: *c_moss}
+      - underline: {size: 2, color: *c_moss}
 
   pill_muted: &d_muted
     stack:
       - background: {color: *c_surface}
-      - underline:  {size: 2, color: *c_border}
+      - underline: {size: 2, color: *c_border}
 
-# Reusable click actions
 actions:
   vol_click: &a_vol
     left: wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
@@ -63,7 +61,6 @@ bar:
     color: *c_border
 
   left:
-    # Application launcher
     - label:
         content:
           string:
@@ -72,9 +69,7 @@ bar:
             deco: *d_btn
             on-click: fuzzel
 
-    # Running windows
     - foreign-toplevel:
-        all-monitors: false
         content:
           map:
             conditions:
@@ -90,7 +85,6 @@ bar:
                 deco: *d_muted
 
   right:
-    # Backlight
     - backlight:
         name: intel_backlight
         content:
@@ -100,7 +94,6 @@ bar:
             deco: *d_amber
             on-click: *a_bl
 
-    # Volume
     - pipewire:
         content:
           map:
@@ -119,10 +112,8 @@ bar:
                 deco: *d_muted
                 on-click: *a_vol
 
-    # Battery
     - battery:
         name: BAT0
-        poll-interval: 60000
         content:
           map:
             conditions:
@@ -131,26 +122,22 @@ bar:
                   text: " ⚡ {capacity}% "
                   foreground: *c_moss
                   deco: *d_moss
-
               state == full:
                 string:
                   text: " ▮ {capacity}% "
                   foreground: *c_moss
                   deco: *d_moss
-
               capacity <= 20:
                 string:
                   text: " ! {capacity}% "
                   foreground: *c_crimson
                   deco: *d_active
-
             default:
               string:
                 text: " ▮ {capacity}% "
                 foreground: *c_fg
                 deco: *d_muted
 
-    # Clock
     - clock:
         date-format: "%a %d %b"
         time-format: "%I:%M"
@@ -160,7 +147,6 @@ bar:
             foreground: *c_amber
             deco: *d_amber
 
-    # Power menu
     - label:
         content:
           string:
