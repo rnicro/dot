@@ -1,4 +1,4 @@
 pipewire & wireplumber & pipewire-pulse &
-brightnessctl -q set 20%
+brightnessctl -q set 20% &
 yambar &
-wawa ~/Pictures/Wallpapers/redtree.png
+wawa ~/Pictures/Wallpapers/redtree.png &
