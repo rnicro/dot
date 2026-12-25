@@ -37,12 +37,13 @@ deco:
       - background: {color: *c_surface}
       - underline:  {size: 2, color: *c_border}
 
-# Reusable click actions (yambar does NOT run these through a shell)
+# Reusable click actions
 actions:
   vol_click: &a_vol
     left: wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
     wheel-up: wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
     wheel-down: wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+
   bl_click: &a_bl
     wheel-up: brightnessctl set 5%+
     wheel-down: brightnessctl set 5%-
@@ -56,12 +57,13 @@ bar:
   font: "monospace:size=10"
   background: *c_bg
   foreground: *c_fg
+
   border:
     bottom-width: 1
     color: *c_border
 
   left:
-    # Program launcher button (fuzzel)
+    # Application launcher
     - label:
         content:
           string:
@@ -70,16 +72,7 @@ bar:
             deco: *d_btn
             on-click: fuzzel
 
-    # Optional pinned dock-style launcher button (uncomment/duplicate as needed)
-    # - label:
-    #     content:
-    #       string:
-    #         text: " >_ "
-    #         foreground: *c_amber
-    #         deco: *d_muted
-    #         on-click: foot
-
-    # Running windows (dock/taskbar via wlr-foreign-toplevel-management)
+    # Running windows
     - foreign-toplevel:
         all-monitors: false
         content:
@@ -97,7 +90,7 @@ bar:
                 deco: *d_muted
 
   right:
-    # Backlight (check name in /sys/class/backlight/)
+    # Backlight
     - backlight:
         name: intel_backlight
         content:
@@ -107,7 +100,7 @@ bar:
             deco: *d_amber
             on-click: *a_bl
 
-    # Volume (native PipeWire-only; linear_volume matches wpctl output)
+    # Volume
     - pipewire:
         content:
           map:
@@ -126,32 +119,7 @@ bar:
                 deco: *d_muted
                 on-click: *a_vol
 
-    # Bluetooth (event-driven D-Bus script, zero polling)
-    - script:
-        path: "~/.config/yambar/bt-status.sh"
-        content:
-          map:
-            conditions:
-              ~powered:
-                string:
-                  text: " ᛒ off "
-                  foreground: *c_muted
-                  deco: *d_muted
-                  on-click: foot -e bluetoothctl
-              connected > 0:
-                string:
-                  text: " ᛒ {name} "
-                  foreground: *c_moss
-                  deco: *d_moss
-                  on-click: foot -e bluetoothctl
-            default:
-              string:
-                text: " ᛒ on "
-                foreground: *c_fg
-                deco: *d_muted
-                on-click: foot -e bluetoothctl
-
-    # Battery (check name in /sys/class/power_supply/)
+    # Battery
     - battery:
         name: BAT0
         poll-interval: 60000
@@ -163,23 +131,26 @@ bar:
                   text: " ⚡ {capacity}% "
                   foreground: *c_moss
                   deco: *d_moss
+
               state == full:
                 string:
                   text: " ▮ {capacity}% "
                   foreground: *c_moss
                   deco: *d_moss
+
               capacity <= 20:
                 string:
                   text: " ! {capacity}% "
                   foreground: *c_crimson
                   deco: *d_active
+
             default:
               string:
                 text: " ▮ {capacity}% "
                 foreground: *c_fg
                 deco: *d_muted
 
-    # Clock (no seconds = updates once per minute)
+    # Clock
     - clock:
         date-format: "%a %d %b"
         time-format: "%H:%M"
@@ -189,7 +160,7 @@ bar:
             foreground: *c_amber
             deco: *d_amber
 
-    # Session / power menu button
+    # Power menu
     - label:
         content:
           string:
