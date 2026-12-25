@@ -2,7 +2,7 @@
 <labwc_config>
   <core>
     <decoration>server</decoration>
-    <gap>10</gap>
+    <gap>8</gap>
     <autoEnableOutputs>yes</autoEnableOutputs>
   </core>
 
@@ -10,7 +10,7 @@
     <policy>cascade</policy>
   </placement>
 
-  <desktops number="5" popupTime="500" prefix="ws" />
+  <desktops number="5" popupTime="500" prefix="Workspace" />
 
   <windowSwitcher preview="no" outlines="yes">
     <osd show="yes" style="thumbnail" />
@@ -70,7 +70,7 @@
     <keybind key="W-n">
       <action name="Execute" command="sh -c 'pkill wlsunset || wlsunset -t 4000 -T 4001'" />
     </keybind>
-    <keybind key="Print">
+    <keybind key="S-Print">
       <action name="Execute">
         <command>sh -c 'geom=$(slurp) &amp;&amp; grim -g "$geom" "$HOME/Pictures/$(date +%Y-%m-%d_%H%M%S).png"'</command>
       </action>
@@ -86,10 +86,6 @@
     <keybind key="W-S-3"><action name="SendToDesktop" to="3" follow="no" /></keybind>
     <keybind key="W-S-4"><action name="SendToDesktop" to="4" follow="no" /></keybind>
     <keybind key="W-S-5"><action name="SendToDesktop" to="5" follow="no" /></keybind>
-
-    <keybind key="W-S-d">
-      <action name="ToggleShowDesktop" />
-    </keybind>
 
     <keybind key="XF86AudioRaiseVolume">
       <action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 4%+" />
@@ -114,11 +110,6 @@
       <accelProfile>adaptive</accelProfile>
       <naturalScroll>yes</naturalScroll>
     </device>
-    <device category="non-touch">
-      <pointerSpeed>0.4</pointerSpeed>
-      <accelProfile>adaptive</accelProfile>
-      <naturalScroll>no</naturalScroll>
-    </device>
     <device category="default">
       <pointerSpeed>0.4</pointerSpeed>
       <accelProfile>adaptive</accelProfile>
@@ -130,16 +121,8 @@
     <default />
 
     <context name="Frame">
-      <mousebind button="W-Left" action="Press">
-        <action name="Focus" />
-        <action name="Raise" />
-      </mousebind>
       <mousebind button="W-Left" action="Drag">
         <action name="Move" />
-      </mousebind>
-      <mousebind button="W-Right" action="Press">
-        <action name="Focus" />
-        <action name="Raise" />
       </mousebind>
       <mousebind button="W-Right" action="Drag">
         <action name="Resize" />
