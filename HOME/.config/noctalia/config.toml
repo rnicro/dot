@@ -171,13 +171,13 @@ wallpaper_scheme = "m3-rainbow"
 directory = "/home/fj/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/fj/Pictures/Wallpapers/s3ivcgw49q5i1.png"
+    path = "/home/fj/Pictures/Wallpapers/redtree.png"
 
     [wallpaper.last]
-    path = "/home/fj/Pictures/Wallpapers/s3ivcgw49q5i1.png"
+    path = "/home/fj/Pictures/Wallpapers/redtree.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/fj/Pictures/Wallpapers/s3ivcgw49q5i1.png"
+    path = "/home/fj/Pictures/Wallpapers/redtree.png"
 
 [widget.clock]
 format = "{:%I:%M}"
