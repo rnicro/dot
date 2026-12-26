@@ -33,6 +33,7 @@ sudo tee /etc/sv/zramen/conf <<'EOF'
 export ZRAM_COMP_ALGORITHM=lz4
 export ZRAM_SIZE=13
 export ZRAM_PRIORITY=100
+export ZRAMEN_QUIET=1
 EOF
 
 sudo mkdir -p /etc/sysctl.d
