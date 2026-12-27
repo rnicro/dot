@@ -70,10 +70,8 @@
     <keybind key="W-n">
       <action name="Execute" command="sh -c 'pkill wlsunset || wlsunset -t 4000 -T 4001'" />
     </keybind>
-    <keybind key="S-Print">
-      <action name="Execute">
-        <command>sh -c 'geom=$(slurp) &amp;&amp; grim -g "$geom" "$HOME/Pictures/$(date +%Y-%m-%d_%H%M%S).png"'</command>
-      </action>
+    <keybind key="Print">
+      <action name="Execute" command=sh -c 'grim "$HOME/Pictures/$(date +%Y-%m-%d_%H%M%S).png"' />
     </keybind>
     <keybind key="W-S-l">
       <action name="Execute" command="sh -c 'pgrep -x wlock >/dev/null || wlock'" />
