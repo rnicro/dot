@@ -1,6 +1,6 @@
 # void linux setup
 
-personal setup script & dotfiles maintaining repositry for void linux.
+personal setup script & dotfiles maintaining repository for void linux.
 
 meant to be used on a fresh installation, with my own preferences, packages, dotfiles and system configuration.
 
@@ -8,7 +8,7 @@ meant to be used on a fresh installation, with my own preferences, packages, dot
 - installs packages i use
 - downloads & maintains my configs and dotfiles
 - sets up my graphical environment
-- enables & deteles some selected services
+- enables & deletes some selected services
 - downloads custom packages
 
 ### usage
@@ -28,4 +28,4 @@ this is my personal setup, not meant for general usage.
 
 encrypt - `gpg --symmetric --no-symkey-cache --cipher-algo AES256 --s2k-mode 3 --s2k-digest-algo SHA512 --s2k-count 65011712 MYFILE`
 
-decrypt - `gpg --no-symkey-cache --output MYFILE --decrypt MYFILE.gpg`
+dencrypt - `gpg --no-symkey-cache --output MYFILE --decrypt MYFILE.gpg`
