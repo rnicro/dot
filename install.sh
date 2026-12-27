@@ -61,7 +61,7 @@ download() {
 cd "$HOME"
 
 step "Creating user directories"
-mkdir -p .config/foot .config/fuzzel .config/gtk-3.0 .config/labwc .config/mpv .config/yambar .local/share/themes/Redtree/labwc Downloads Pictures/Wallpapers
+mkdir -p .config/foot .config/fuzzel .config/gtk-3.0 .config/labwc .config/mpv .config/pipewire/pipewire.conf.d .config/yambar .local/share/themes/Redtree/labwc Downloads Pictures/Wallpapers
 
 step "Downloading configuration files and dotfiles"
 download "$dot/.bash_profile" .
@@ -80,20 +80,10 @@ download "$dot/Pictures/Wallpapers/redtree.png" Pictures/Wallpapers
 download "$dot/aftermath" .
 download "$dot/bookmarks.html.gpg" .
 
-# mkdir .config/pipewire/pipewire.conf.d
-
-# sed -i 's/exec labwc/exec dbus-run-session labwc/' .bash_profile
-
-# ln -sfn /usr/share/examples/wireplumber/10-wireplumber.conf \
-#     .config/pipewire/pipewire.conf.d/10-wireplumber.conf
-# ln -sfn /usr/share/examples/pipewire/20-pipewire-pulse.conf \
-#     .config/pipewire/pipewire.conf.d/20-pipewire-pulse.conf
-
-# if grep -q '^#pipewire ' .config/labwc/autostart; then
-#     sed -i 's/^#pipewire.*/pipewire \&/' .config/labwc/autostart
-# elif ! grep -qxF 'pipewire &' .config/labwc/autostart; then
-#     printf '\npipewire &\n' >> .config/labwc/autostart
-# fi
+ln -sfn /usr/share/examples/wireplumber/10-wireplumber.conf \
+    .config/pipewire/pipewire.conf.d/10-wireplumber.conf
+ln -sfn /usr/share/examples/pipewire/20-pipewire-pulse.conf \
+    .config/pipewire/pipewire.conf.d/20-pipewire-pulse.conf
 
 rm -f .bash_logout .inputrc
 chmod +x .config/yambar/*.sh
