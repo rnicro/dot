@@ -7,9 +7,9 @@ meant to be used on a fresh installation, with my own preferences, packages, dot
 ### what it does
 - installs packages i use
 - downloads & maintains my configs and dotfiles
-- sets up my graphical environment(s)
-- enables selected services
-- downloads packages
+- sets up my graphical environment
+- enables & deteles some selected services
+- downloads custom packages
 
 ### usage
 
