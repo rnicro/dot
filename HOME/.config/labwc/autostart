@@ -2,3 +2,7 @@ pipewire &
 brightnessctl -q set 20% &
 yambar &
 wawa ~/Pictures/Wallpapers/redtree.png &
+swayidle -w \
+    timeout 300 'pgrep -x wlock >/dev/null || wlock >/dev/null 2>&1 &' \
+    timeout 600 'loginctl suspend' \
+    before-sleep 'pgrep -x wlock >/dev/null || { wlock >/dev/null 2>&1 & sleep 1; }' &
