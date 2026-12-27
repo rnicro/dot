@@ -1,6 +1,6 @@
-# void linux (musl) setup
+# void linux setup
 
-personal setup script & dotfiles maintaining repositry for void linux (musl).
+personal setup script & dotfiles maintaining repositry for void linux.
 
 meant to be used on a fresh installation, with my own preferences, packages, dotfiles and system configuration.
 
