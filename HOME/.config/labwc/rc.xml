@@ -10,7 +10,7 @@
     <policy>cascade</policy>
   </placement>
 
-  <desktops number="5" popupTime="500" prefix="Workspace" />
+  <desktops number="3" popupTime="500" prefix="Workspace" />
 
   <windowSwitcher preview="no" outlines="yes">
     <osd show="yes" style="thumbnail" />
@@ -71,7 +71,7 @@
       <action name="Execute" command="sh -c 'pkill wlsunset || wlsunset -t 4000 -T 4001'" />
     </keybind>
     <keybind key="Print">
-      <action name="Execute" command=sh -c 'grim "$HOME/Pictures/$(date +%Y-%m-%d_%H%M%S).png"' />
+      <action name="Execute" command="sh -c 'grim &quot;$HOME/Pictures/$(date +%Y-%m-%d_%H%M%S).png&quot;'" />
     </keybind>
     <keybind key="W-S-l">
       <action name="Execute" command="sh -c 'pgrep -x wlock >/dev/null || wlock'" />
@@ -79,14 +79,10 @@
 
     <keybind key="W-1"><action name="GoToDesktop" to="1" /></keybind>
     <keybind key="W-2"><action name="GoToDesktop" to="2" /></keybind>
-    <keybind key="W-3"><action name="GoToDesktop" to="3" /></keybind>
-    <keybind key="W-4"><action name="GoToDesktop" to="4" /></keybind>
-    <keybind key="W-5"><action name="GoToDesktop" to="5" /></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3" /></keybind>\
     <keybind key="W-S-1"><action name="SendToDesktop" to="1" follow="no" /></keybind>
     <keybind key="W-S-2"><action name="SendToDesktop" to="2" follow="no" /></keybind>
     <keybind key="W-S-3"><action name="SendToDesktop" to="3" follow="no" /></keybind>
-    <keybind key="W-S-4"><action name="SendToDesktop" to="4" follow="no" /></keybind>
-    <keybind key="W-S-5"><action name="SendToDesktop" to="5" follow="no" /></keybind>
 
     <keybind key="XF86AudioRaiseVolume">
       <action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 4%+" />
