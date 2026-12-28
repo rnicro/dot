@@ -55,7 +55,7 @@ for service in agetty-tty3 agetty-tty4 agetty-tty5 agetty-tty6; do
 done
 
 download() {
-    aria2c -x4 --allow-overwrite=true --auto-file-renaming=false --dir="$2" "$1"
+    aria2c -x16 -s16 -k1M --allow-overwrite=true --auto-file-renaming=false --dir="$2" "$1"
 }
 
 cd "$HOME"
