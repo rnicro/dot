@@ -2,11 +2,9 @@
 
 personal setup script & dotfiles maintaining repository for void linux.
 
-meant to be used on a fresh installation, with my own preferences, packages, dotfiles and system configuration.
-
 ### what it does
 - installs packages i use
-- downloads & maintains my configs and dotfiles
+- downloads & maintains my configs
 - sets up my graphical environment
 - enables & deletes some selected services
 - downloads custom packages
@@ -20,7 +18,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-there are some overwrites and assumptions.
+there are some overwrites.
 
 this is my personal setup, not meant for general usage.
 
