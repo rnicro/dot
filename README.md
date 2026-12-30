@@ -28,4 +28,4 @@ this is my personal setup, not meant for general usage.
 
 encrypt - `gpg --symmetric --no-symkey-cache --cipher-algo AES256 --s2k-mode 3 --s2k-digest-algo SHA512 --s2k-count 65011712 MYFILE`
 
-dencrypt - `gpg --no-symkey-cache --output MYFILE --decrypt MYFILE.gpg`
+decrypt - `gpg --no-symkey-cache --output MYFILE --decrypt MYFILE.gpg`
