@@ -25,8 +25,9 @@ repo=https://github.com/rnicro/repo/releases/download/0.0.0
 
 step "Installing base packages"
 sudo xbps-install -Sy void-repo-nonfree
-sudo xbps-install -Sy aria2 bluez dbus elogind grim intel-media-driver intel-ucode libspa-bluetooth linux-firmware-intel mesa-dri mesa-vulkan-intel mpv noto-fonts-ttf \
-    pipewire polkit rclone tlp unzip vim vulkan-loader wireplumber wlclipboard yazi yt-dlp zramen
+sudo xbps-install -Sy aria2 bluez dbus elogind grim intel-media-driver intel-ucode libspa-bluetooth linux-firmware-intel mesa-dri mesa-vulkan-intel mpv \
+    pipewire polkit rclone tlp vim vulkan-loader wireplumber yazi yt-dlp zramen
+    # rarely use, but important sometimes -  noto-fonts-ttf wlclipboard unzip
 
 step "Configuring zram"
 sudo tee /etc/sv/zramen/conf <<'EOF'
