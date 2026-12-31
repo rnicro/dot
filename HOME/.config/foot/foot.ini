@@ -1,5 +1,5 @@
 [main]
-font=Noto Sans Mono:pixelsize=16
+font=DejaVu Sans Mono:pixelsize=16
 dpi-aware=no
 pad=8x8
 
