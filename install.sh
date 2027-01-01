@@ -71,7 +71,7 @@ download "$dot/.config/gtk-3.0/settings.ini" .config/gtk-3.0
 download "$dot/.config/labwc/autostart" .config/labwc
 download "$dot/.config/labwc/menu.xml" .config/labwc
 download "$dot/.config/labwc/rc.xml" .config/labwc
-#download "$dot/.config/mpv/mpv.conf" .config/mpv
+download "$dot/.config/mpv/mpv.conf" .config/mpv
 download "$dot/.config/yambar/config.yml" .config/yambar
 download "$dot/.config/yambar/power-menu.sh" .config/yambar
 download "$dot/.local/share/themes/Redtree/labwc/themerc" .local/share/themes/Redtree/labwc
