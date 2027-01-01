@@ -25,9 +25,9 @@ repo=https://github.com/rnicro/repo/releases/download/0.0.0
 
 step "Installing base packages"
 sudo xbps-install -Sy void-repo-nonfree
-sudo xbps-install -Sy age aria2 bluez dbus elogind grim intel-media-driver intel-ucode libspa-bluetooth linux-firmware-intel mesa-dri mesa-vulkan-intel mpv \
-    pipewire polkit rclone tlp vim vulkan-loader wireplumber xz yazi yt-dlp zramen
-    # rarely use, but important sometimes -  noto-fonts-ttf wlclipboard
+sudo xbps-install -Sy age aria2 dbus elogind intel-media-driver intel-ucode linux-firmware-intel mesa-dri mesa-vulkan-intel \
+    pipewire polkit rclone tlp vim vulkan-loader wireplumber xz yazi zramen
+    # rarely use, but important sometimes - bluez grim libspa-bluetooth mpv noto-fonts-ttf wlclipboard yt-dlp
 
 step "Configuring zram"
 sudo tee /etc/sv/zramen/conf <<'EOF'
@@ -47,8 +47,6 @@ step "Enabling selected services"
 for service in dbus elogind tlp zramen; do
     sudo ln -sfn "/etc/sv/$service" "/var/service/$service"
 done
-
-sudo usermod -aG bluetooth "$USER"
 
 step "Removing unused getty services"
 for service in agetty-tty3 agetty-tty4 agetty-tty5 agetty-tty6; do
@@ -73,7 +71,7 @@ download "$dot/.config/gtk-3.0/settings.ini" .config/gtk-3.0
 download "$dot/.config/labwc/autostart" .config/labwc
 download "$dot/.config/labwc/menu.xml" .config/labwc
 download "$dot/.config/labwc/rc.xml" .config/labwc
-download "$dot/.config/mpv/mpv.conf" .config/mpv
+#download "$dot/.config/mpv/mpv.conf" .config/mpv
 download "$dot/.config/yambar/config.yml" .config/yambar
 download "$dot/.config/yambar/power-menu.sh" .config/yambar
 download "$dot/.local/share/themes/Redtree/labwc/themerc" .local/share/themes/Redtree/labwc
