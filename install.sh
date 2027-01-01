@@ -77,6 +77,8 @@ download "$dot/.config/yambar/power-menu.sh" .config/yambar
 download "$dot/.local/share/themes/Redtree/labwc/themerc" .local/share/themes/Redtree/labwc
 download "$dot/Pictures/Wallpapers/redtree.png" Pictures/Wallpapers
 download "$dot/aftermath" .
+download "$dot/backup01.age" .
+download "$dot/vault.sh" .
 
 ln -sfn /usr/share/examples/wireplumber/10-wireplumber.conf \
     .config/pipewire/pipewire.conf.d/10-wireplumber.conf
