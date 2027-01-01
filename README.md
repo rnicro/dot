@@ -24,6 +24,6 @@ this is my personal setup, not meant for general usage.
 
 ### encrypt & dencrypt data
 
-encrypt - `openssl enc -aes-256-cbc -pbkdf2 -md sha512 -iter 1000000 -saltlen 16 -in MYFILE | tee MYFILE.enc | sha512sum | sed 's/-$/MYFILE.enc/' > MYFILE.enc.sha512`
+encrypt - `bash vault.sh encrypt FILE`
 
-decrypt - `sha512sum -c MYFILE.enc.sha512 && openssl enc -d -aes-256-cbc -pbkdf2 -md sha512 -iter 1000000 -saltlen 16 -in MYFILE.enc -out MYFILE`
+decrypt - `bash vault.sh decrypt FILE.age`
