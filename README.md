@@ -22,7 +22,7 @@ there are some overwrites.
 
 this is my personal setup, not meant for general usage.
 
-### encrypt & dencrypt data
+### encrypt & decrypt data
 
 encrypt - `bash vault.sh encrypt FILE`
 
